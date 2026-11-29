@@ -1,9 +1,14 @@
 # KLOTI: Ashes of the Forest
 
-Windows closed-beta builds are distributed here. No GitHub account is required to download published releases.
+[Download the latest beta](https://github.com/ioakaramouzis/KLOTI-Releases/releases/latest)
 
-[Download the latest published beta](https://github.com/ioakaramouzis/KLOTI-Releases/releases/latest)
+No GitHub account or Godot installation is required.
 
-Download `KLOTI_Beta.exe` from Assets and run it on Windows 64-bit. Developer editing tools and restore cheats are disabled in beta builds. Save data is stored separately from the executable; back up your saves before upgrading.
+| Platform | Download |
+| --- | --- |
+| Windows 64-bit | [KLOTI_Beta.exe](https://github.com/ioakaramouzis/KLOTI-Releases/releases/latest/download/KLOTI_Beta.exe) |
+| macOS Intel / Apple Silicon | [KLOTI_Beta_Mac.zip](https://github.com/ioakaramouzis/KLOTI-Releases/releases/latest/download/KLOTI_Beta_Mac.zip) |
 
-The game is a work in progress. This repository distributes binaries only. The first release is not available until the publishing workflow succeeds.
+Windows: run the EXE. macOS: extract the ZIP and open the application. The macOS beta is not Apple notarized; macOS may require approval in System Settings > Privacy & Security. Only approve the app if you trust its source.
+
+Developer editing tools and restore cheats are disabled. Back up your saves before upgrading. This repository distributes binaries only.
