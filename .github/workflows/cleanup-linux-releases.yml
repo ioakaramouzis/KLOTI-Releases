@@ -1,0 +1,37 @@
+name: Clean up old Linux beta releases
+on:
+  push:
+    branches: [release-maintenance]
+    paths: ['.github/workflows/cleanup-linux-releases.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kloti-linux-release-maintenance
+  cancel-in-progress: false
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Preserve newest Linux beta and remove confirmed obsolete releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="ioakaramouzis/KLOTI-Releases"
+          [[ "$GITHUB_REPOSITORY" == "$target" ]]
+          keep="linux-beta-27"
+          gh api "repos/$target/releases/tags/$keep" --jq 'select(.draft == false and .prerelease == true) | .assets[].name' | grep -Fxq 'KLOTI_Beta_Linux_x86_64.tar.gz'
+          for old in 4 5 7 8 9 10 11 12 13 14 15 19 20 21 24 25 26; do
+            tag="linux-beta-$old"
+            if ! gh release view "$tag" --repo "$target" --json isDraft,isPrerelease,assets > /tmp/kloti-release.json; then
+              echo "Could not read $tag; skipping"
+              continue
+            fi
+            jq -e '.isDraft == false and .isPrerelease == true and any(.assets[]; .name == "KLOTI_Beta_Linux_x86_64.tar.gz") and all(.assets[]; .name == "KLOTI_Beta_Linux_x86_64.tar.gz" or .name == "BUILD_LINUX.txt" or .name == "SHA256SUMS_LINUX.txt")' /tmp/kloti-release.json >/dev/null
+            gh release delete "$tag" --repo "$target" --yes
+            echo "Deleted $tag" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo "Preserved $keep and all other releases; Git tags unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
